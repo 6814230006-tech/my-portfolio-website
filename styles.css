@@ -1,0 +1,442 @@
+/* CSS Reset - Remove browser defaults */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   }
+   
+
+   /* Make images responsive by default */
+   img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+   }
+   
+   /* Remove default list styles */
+   ul, ol {
+    list-style: none;
+   }
+   
+   /* Remove default link underline */
+   a {
+    text-decoration: none;
+    color: inherit;
+   }
+
+/* CSS Variables for Color System - Optimized for Dark Theme */
+:root {
+    /* Primary colors */
+    --color-primary: #3b82f6; /* Blue */
+    --color-primary-dark: #2563eb;
+    --color-primary-light: #60a5fa;
+    
+    /* Neutral colors */
+    --color-neutral-100: #f5f5f5; /* Lightest */
+    --color-neutral-200: #e5e5e5;
+    --color-neutral-300: #d4d4d4;
+    --color-neutral-700: #404040;
+    --color-neutral-800: #262626; /* Dark Gray */
+    --color-neutral-900: #171717; /* Very Dark Gray */
+    
+    /* Semantic colors */
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    
+    /* Text colors - Changed secondary to light gray for better readability */
+    --color-text-primary: #ffffff; /* White */
+    --color-text-secondary: #a3a3a3; /* Light Gray */
+    --color-text-muted: #737373;
+    
+    /* Background colors - Optimized for Dark Theme */
+    --color-bg-primary: #000000; /* Main Background (Black) */
+    --color-bg-secondary: var(--color-neutral-900); /* Alternate Section Background */
+    --color-bg-tertiary: var(--color-neutral-800); /* Card/Input Background */
+
+    /* Font stack */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+   
+/* Global Typography & Body */
+body {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-text-primary);
+    background-color: var(--color-bg-primary);
+}
+   
+/* Update headings to use color variables */
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--color-text-primary);
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.875rem;
+    color: var(--color-text-primary);
+    text-align: center; /* Center section headings */
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+    color: var(--color-text-primary); /* Changed to primary text color */
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--color-text-secondary);
+}
+   
+/* Text emphasis */
+strong {
+    font-weight: 700;
+    color: var(--color-text-primary);
+}
+   
+em {
+    font-style: italic;
+    color: var(--color-text-secondary);
+}
+
+/* Highlighted text style */
+.highlight {
+    border: 2px solid var(--color-primary); /* Use primary color for border */
+    padding: 10px;
+    border-radius: 5px;
+    display: inline-block; /* Make it wrap content */
+    margin: 0.5rem auto 1.5rem; /* Center and add margin */
+}
+
+/* Container System */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem; /* Slightly smaller padding */
+    padding-right: 1.5rem;
+}
+
+/* Section Spacing */
+section {
+    padding-top: 4rem; /* Increased padding */
+    padding-bottom: 4rem;
+    border-bottom: 1px solid var(--color-neutral-800); /* Subtle separator */
+}
+
+/* Alternate background colors - Use neutral-900 for dark theme contrast */
+section:nth-child(even) {
+    background-color: var(--color-bg-secondary); 
+}
+
+/* Specific section styles */
+.about-section {
+    text-align: center;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Card Component */
+.card {
+    background-color: var(--color-bg-tertiary); /* Darker card background */
+    border: 1px solid var(--color-neutral-700); /* Darker border */
+    border-radius: 8px;
+    padding: 0; /* Removed padding from base card for image card */
+    margin-bottom: 0; /* Handled by grid gap */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Darker shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+   
+/* Card hover effect */
+.card:hover {
+    transform: translateY(-8px); /* More pronounced lift */
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); /* Primary color shadow on hover */
+}
+   
+/* Card title */
+.card-title {
+    color: var(--color-primary-light); /* Highlight title with a light primary color */
+}
+   
+/* Card description */
+.card-description {
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+}
+   
+/* Card footer */
+.card-footer {
+    border-top: 1px solid var(--color-neutral-700);
+    padding: 1rem 1.5rem; /* Add horizontal padding back */
+    margin-top: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Image Card Combination (General card class handles the rest) */
+.card-with-image .card-body {
+    padding: 1.5rem;
+}
+
+/* Base Button Styles */
+.btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+   
+/* Primary Button */
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+   
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(59, 130, 246, 0.5); /* Stronger shadow */
+}
+   
+.btn-primary:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+   
+/* Secondary Button (Outline) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary-light);
+    border: 2px solid var(--color-primary-light);
+}
+   
+.btn-secondary:hover {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+   
+/* Small Button Size */
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+   
+/* Large Button Size */
+.btn-lg {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+}
+
+/* Navigation Bar */
+header {
+    background-color: var(--color-bg-primary);
+    border-bottom: 1px solid var(--color-neutral-800);
+    padding: 1rem 0;
+    position: sticky; /* Make header sticky */
+    top: 0;
+    z-index: 1000;
+   }
+   
+   nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+   }
+   
+   /* Logo/Brand */
+   .nav-brand {
+    font-size: 1.75rem; /* Slightly larger brand */
+    font-weight: 800;
+    color: var(--color-primary);
+   }
+   
+   /* Navigation Links */
+   .nav-links {
+    display: flex;
+    gap: 2rem;
+   }
+   
+   .nav-links a {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    transition: color 0.2s ease;
+    padding: 0.25rem 0;
+   }
+   
+   .nav-links a:hover {
+    color: var(--color-primary-light);
+   }
+   
+   /* Active link */
+   .nav-links a.active {
+    color: var(--color-primary);
+    font-weight: 600;
+    border-bottom: 2px solid var(--color-primary); /* Underline active link */
+   }
+
+/* Profile Image */
+.profile-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--color-primary); /* Thicker border */
+    margin: 2rem auto 2rem;
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); /* Glow effect */
+}
+
+/* Project Images */
+.project-image {
+    width: 100%;
+    height: 220px; /* Slightly taller image */
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0; /* Remove bottom margin */
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+   
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+}
+   
+/* Text Inputs และ Textarea */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 1px solid var(--color-neutral-700); /* Darker border */
+    border-radius: 6px;
+    background-color: var(--color-bg-tertiary); /* Use tertiary background */
+    color: var(--color-text-primary);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+   
+/* Focus State */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary-light);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3); /* Stronger focus shadow */
+}
+   
+/* Placeholder */
+input::placeholder,
+textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+/* Footer Styles */
+footer {
+    background-color: var(--color-bg-secondary);
+    padding: 1.5rem 0;
+    text-align: center;
+    border-top: 1px solid var(--color-neutral-800);
+}
+
+footer p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Remove old footer h3 */
+.container h3 {
+    display: none;
+}
+/* เพิ่ม styles สำหรับ Skills section */
+#skills {
+    text-align: center;
+    /* หากต้องการให้มีพื้นหลังสลับสี (ถ้า section นี้เป็นลำดับคู่) */
+    /* background-color: var(--color-bg-secondary); */ 
+}
+
+.skills-container {
+    display: grid;
+    /* จัดเป็น 3 คอลัมน์สำหรับหน้าจอใหญ่ และให้ลดเหลือ 1 คอลัมน์เมื่อหน้าจอเล็ก */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    text-align: left; /* เปลี่ยนข้อความภายในกลับไปชิดซ้าย */
+}
+
+.skill-group {
+    background-color: var(--color-bg-tertiary); /* พื้นหลังเข้มสำหรับกลุ่มทักษะ (ควรเป็น #262626 หรือใกล้เคียง) */
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 5px solid var(--color-primary); /* แถบสี Primary ที่ด้านซ้ายเพื่อเน้น */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.skill-group h3 {
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--color-neutral-700);
+    padding-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.skill-list {
+    padding-left: 0;
+    list-style: none; /* ลบสัญลักษณ์รายการเริ่มต้น */
+}
+
+.skill-list li {
+    padding: 0.4rem 0;
+    color: var(--color-text-secondary); /* สีเทาอ่อน */
+    transition: color 0.2s ease;
+    position: relative;
+    padding-left: 1.5em; /* เพิ่มพื้นที่ด้านหน้าสำหรับไอคอน */
+}
+
+.skill-list li::before {
+    /* เพิ่มไอคอนสวยๆ ด้านหน้าทักษะ */
+    content: "📡"; /* ไอคอนที่สื่อถึง Network */
+    color: var(--color-primary-light);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.skill-list li:hover {
+    color: var(--color-text-primary); /* เปลี่ยนสีเป็นสีขาวเมื่อโฮเวอร์ */
+}

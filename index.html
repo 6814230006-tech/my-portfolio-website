@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>My Portfolio</title>
+ <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <div class="nav-brand">My Portfolio</div>
+                <ul class="nav-links">
+                    <li><a href="#about" class="active">About</a></li>
+                    <li><a href="#skills">Skills</a></li> 
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="about" class="about-section">
+            <h2>Welcome to my portfolio website.</h2>
+            <img src="https://img.freepik.com/premium-vector/vector-illustration-man-cartoon-character_1234575-314.jpg" alt="My profile photo" class="profile-image">
+            
+            <h1>About me</h1>
+            <h2 class="highlight">My name is Thanan Potiwat
+                <br>
+                My nickname is Hack.
+                <br>
+                I'm Network Engineer Student at MUT.
+            </h2>
+            
+            <p>I am a passionate web developer with experience in creating dynamic and responsive websites. I love coding and continuously learning new technologies to enhance my skills.</p>
+        </section>
+
+        <section id="skills">
+            <h2>My Core Skills</h2>
+            <div class="skills-container">
+                
+                <div class="skill-group">
+                    <h3>Network & Infrastructure</h3>
+                    <ul class="skill-list">
+                        <li>**Cisco** Configuration (Routing & Switching)</li>
+                        <li>TCP/IP & OSI Model</li>
+                        <li>Subnetting & VLSM</li>
+                        <li>Network Security Fundamentals</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Programming & OS</h3>
+                    <ul class="skill-list">
+                        <li>**Python** (Automation Scripting)</li>
+                        <li>Linux/Unix Administration</li>
+                        <li>Shell Scripting (Bash)</li>
+                        <li>Basic Web Development (HTML/CSS)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-group">
+                    <h3>Tools & Virtualization</h3>
+                    <ul class="skill-list">
+                        <li>**Wireshark** (Traffic Analysis)</li>
+                        <li>Cisco Packet Tracer / GNS3</li>
+                        <li>Virtualization (VMware/VirtualBox)</li>
+                        <li>Git / GitHub</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="projects" class="projects-grid">
+            <div class="card card-with-image">
+                <img src="https://www.techtalkthai.com/wp-content/uploads/2024/02/cisco_logo_banner.png" alt="Project screenshot" class="project-image">
+                <div class="card-body">
+                    <h3 class="card-title">Project Name</h3>
+                    <p class="card-description">This is a brief description of the project. It highlights the key features and technologies used.</p>
+                </div>
+                
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary">View Project</a>
+                    <a href="#" class="btn btn-secondary btn-sm">View Code</a>
+                </div>
+            </div>
+            
+            <div class="card card-with-image">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl-4imHaws9MAfPKz8OkBUQ7k6TPRxzr1l_Q&s" alt="Project screenshot" class="project-image">
+                <div class="card-body">
+                    <h3 class="card-title">Another Project</h3>
+                    <p class="card-description">This is another project that showcases my skills in web development and design.</p>
+                </div>
+                
+                <div class="card-footer">
+                    <a href="#" class="btn btn-primary">View Project</a>
+                    <a href="#" class="btn btn-secondary btn-sm">View Code</a>
+                </div>
+            </div>
+
+        </section>
+            
+        <section id="contact">
+            <h2>Contact Me</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Your message..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+    
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Thanan Potiwat. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+</body>
+</html>
